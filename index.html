@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karthik S — Creative AI Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Montserrat, sans-serif;
+background:#0a0f1f;
+color:white;
+overflow-x:hidden;
+}
+
+/* animated background */
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:linear-gradient(120deg,#0ff2,#f0f2,#00f2);
+filter:blur(120px);
+animation:moveBg 18s linear infinite;
+z-index:-1;
+}
+@keyframes moveBg{
+0%{transform:translate(-20%,-20%)}
+50%{transform:translate(20%,20%)}
+100%{transform:translate(-20%,-20%)}
+}
+
+header{
+display:flex;
+justify-content:space-between;
+padding:20px 40px;
+background:#00000055;
+backdrop-filter:blur(12px);
+position:sticky;
+top:0;
+}
+
+nav a{
+margin-left:25px;
+text-decoration:none;
+color:#0ff;
+font-weight:600;
+}
+
+/* SOCIAL FLOAT */
+.social-float{
+position:fixed;
+right:20px;
+top:40%;
+display:flex;
+flex-direction:column;
+gap:15px;
+z-index:5;
+}
+.social-float a{
+background:#0ff1;
+border:1px solid #0ff;
+width:48px;
+height:48px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+color:#0ff;
+font-size:20px;
+transition:.3s;
+}
+.social-float a:hover{
+background:#0ff;
+color:black;
+transform:scale(1.15);
+box-shadow:0 0 20px #0ff;
+}
+
+.hero{
+min-height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+}
+
+.hero-photo{
+width:180px;
+height:180px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #0ff;
+box-shadow:0 0 25px #0ff7;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-family:Orbitron;
+font-size:56px;
+background:linear-gradient(90deg,#0ff,#f0f);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.type{
+margin-top:10px;
+font-size:22px;
+color:#aaa;
+}
+
+.btn{
+padding:12px 26px;
+border:1px solid #0ff;
+border-radius:30px;
+margin-top:20px;
+background:transparent;
+color:#0ff;
+cursor:pointer;
+transition:.3s;
+}
+.btn:hover{background:#0ff;color:black}
+
+.section{padding:80px 40px}
+.section h2{
+font-family:Orbitron;
+margin-bottom:40px;
+text-align:center;
+color:#0ff;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.card{
+background:#ffffff10;
+padding:25px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+transition:.4s;
+cursor:pointer;
+border:1px solid #ffffff22;
+position:relative;
+overflow:hidden;
+}
+.card::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(120deg,transparent,#0ff2,transparent);
+opacity:0;
+transition:.4s;
+}
+.card:hover::after{opacity:1}
+.card:hover{
+transform:translateY(-10px) scale(1.03);
+box-shadow:0 0 30px #0ff5;
+}
+
+.card h3{color:#0ff;margin-bottom:10px}
+
+/* modal */
+.modal{
+position:fixed;
+inset:0;
+background:#000c;
+display:none;
+align-items:center;
+justify-content:center;
+}
+.modal-box{
+background:#0b1224;
+padding:40px;
+border-radius:20px;
+max-width:650px;
+max-height:80vh;
+overflow:auto;
+animation:pop .3s ease;
+border:1px solid #0ff3;
+}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+
+.close{
+float:right;
+cursor:pointer;
+font-size:22px;
+color:#f55;
+}
+
+.timeline{
+border-left:2px solid #0ff;
+padding-left:20px;
+}
+.timeline div{margin-bottom:25px}
+
+a.inline-link{color:#0ff}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h3>KS</h3>
+<nav>
+<a href="#projects">Projects</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- FLOATING SOCIAL ICONS -->
+<div class="social-float">
+<a href="https://github.com/karthik24777" target="_blank"><i class="fab fa-github"></i></a>
+<a href="https://www.linkedin.com/in/karthik-s-b030b2292" target="_blank"><i class="fab fa-linkedin"></i></a>
+</div>
+
+<section class="hero">
+
+<!-- PROFILE PHOTO ADDED ONLY -->
+<img src="profile.jpeg" alt="Karthik S" class="hero-photo">
+
+<h1>KARTHIK S</h1>
+<div class="type" id="type"></div>
+
+<div style="margin-top:25px; display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+<a href="https://github.com/karthik24777" target="_blank" class="btn"><i class="fab fa-github"></i> GitHub</a>
+<a href="https://www.linkedin.com/in/karthik-s-b030b2292" target="_blank" class="btn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+</div>
+
+<button class="btn" onclick="scrollToProjects()">Explore My Work</button>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+<h2>AI & DATA PROJECTS</h2>
+<div class="grid">
+
+<div class="card" onclick="openModal('sign')">
+<h3>AI Sign Language Translator</h3>
+<p>Computer vision gesture recognition</p>
+<p><b>Deep View →</b></p>
+</div>
+
+<div class="card" onclick="openModal('talk')">
+<h3>Tech Talk Tracker App</h3>
+<p>Session & PPT management system</p>
+<p><b>Deep View →</b></p>
+</div>
+
+<div class="card" onclick="openModal('crop')">
+<h3>Crop Management & Market Analysis</h3>
+<p>AI + soil + market prediction</p>
+<p><b>Deep View →</b></p>
+</div>
+
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+<h2>Experience</h2>
+<div class="timeline">
+<div><b>AIML Student Developer</b><br>Built ML & computer vision systems</div>
+<div><b>AI Project Builder</b><br>Datasets, models, dashboards</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+<h2>Contact</h2>
+<p>Email: karthik@example.com</p>
+<p>
+<a class="inline-link" href="https://github.com/karthik24777" target="_blank">
+<i class="fab fa-github"></i> github.com/karthik24777
+</a>
+</p>
+<p>
+<a class="inline-link" href="https://www.linkedin.com/in/karthik-s-b030b2292" target="_blank">
+<i class="fab fa-linkedin"></i> linkedin.com/in/karthik-s-b030b2292
+</a>
+</p>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-box">
+<span class="close" onclick="closeModal()">✖</span>
+<div id="modalContent"></div>
+</div>
+</div>
+
+<script>
+function scrollToProjects(){
+document.getElementById('projects').scrollIntoView({behavior:'smooth'});
+}
+
+const roles=["Full Stack Developer","ML Engineer","AI Project Builder"];
+let ri=0,ci=0;
+function type(){
+let el=document.getElementById('type');
+if(ci<roles[ri].length){
+el.innerHTML+=roles[ri][ci++];
+setTimeout(type,60);
+}else{
+setTimeout(()=>{el.innerHTML="";ci=0;ri=(ri+1)%roles.length;type()},1200);
+}}
+type();
+
+const data={
+sign:`<h2>AI Sign Language Translator</h2>
+<p>This system converts real-time hand gestures into readable text using deep learning.</p>
+<ul>
+<li>Custom gesture dataset</li>
+<li>Image preprocessing pipeline</li>
+<li>Model training + evaluation</li>
+<li>Live webcam prediction</li>
+<li>Accuracy tuning</li>
+</ul>
+<p><b>Stack:</b> Python, OpenCV, TensorFlow</p>
+<p><a class="inline-link" target="_blank" href="https://github.com/karthik24777">View GitHub Code →</a></p>`,
+
+talk:`<h2>Tech Talk Tracker</h2>
+<p>Centralized platform to manage tech sessions and PPT resources.</p>
+<ul>
+<li>User login system</li>
+<li>PPT storage</li>
+<li>Search past sessions</li>
+<li>Notification logic</li>
+<li>MIT App Inventor build</li>
+</ul>`,
+
+crop:`<h2>Crop Management & Market Analysis</h2>
+<p>AI-powered agriculture analytics system combining soil, crop, and market datasets.</p>
+<ul>
+<li>Multiple Indian crop datasets</li>
+<li>Soil vs yield relationship analysis</li>
+<li>Market price trend prediction</li>
+<li>6+ data visualizations</li>
+<li>ML model for crop recommendation</li>
+<li>Dashboard with user input interface</li>
+<li>Python data pipeline</li>
+</ul>
+<p><b>Stack:</b> Python, Pandas, ML Models</p>`
+};
+
+function openModal(k){
+document.getElementById('modalContent').innerHTML=data[k];
+document.getElementById('modal').style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none'}
+</script>
+
+</body>
+</html>
