@@ -3,362 +3,228 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Karthik S — Creative AI Portfolio</title>
+<title>Karthik Senthilkumar | Full-Stack & AI/ML Developer</title>
+<meta name="description" content="Karthik Senthilkumar, B.Tech AI & Data Science student building full-stack, backend and AI/ML applications with Python, Flask, FastAPI and ASP.NET MVC.">
+<meta name="theme-color" content="#0a0f1f">
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
-
-<!-- ICONS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-font-family:Montserrat, sans-serif;
-background:#0a0f1f;
-color:white;
-overflow-x:hidden;
-}
-
-/* animated background */
-body::before{
-content:"";
-position:fixed;
-inset:0;
-background:linear-gradient(120deg,#0ff2,#f0f2,#00f2);
-filter:blur(120px);
-animation:moveBg 18s linear infinite;
-z-index:-1;
-}
-@keyframes moveBg{
-0%{transform:translate(-20%,-20%)}
-50%{transform:translate(20%,20%)}
-100%{transform:translate(-20%,-20%)}
-}
-
-header{
-display:flex;
-justify-content:space-between;
-padding:20px 40px;
-background:#00000055;
-backdrop-filter:blur(12px);
-position:sticky;
-top:0;
-}
-
-nav a{
-margin-left:25px;
-text-decoration:none;
-color:#0ff;
-font-weight:600;
-}
-
-/* SOCIAL FLOAT */
-.social-float{
-position:fixed;
-right:20px;
-top:40%;
-display:flex;
-flex-direction:column;
-gap:15px;
-z-index:5;
-}
-.social-float a{
-background:#0ff1;
-border:1px solid #0ff;
-width:48px;
-height:48px;
-display:flex;
-align-items:center;
-justify-content:center;
-border-radius:50%;
-color:#0ff;
-font-size:20px;
-transition:.3s;
-}
-.social-float a:hover{
-background:#0ff;
-color:black;
-transform:scale(1.15);
-box-shadow:0 0 20px #0ff;
-}
-
-.hero{
-min-height:90vh;
-display:flex;
-align-items:center;
-justify-content:center;
-flex-direction:column;
-text-align:center;
-}
-
-.hero-photo{
-width:180px;
-height:180px;
-border-radius:50%;
-object-fit:cover;
-border:3px solid #0ff;
-box-shadow:0 0 25px #0ff7;
-margin-bottom:20px;
-}
-
-.hero h1{
-font-family:Orbitron;
-font-size:56px;
-background:linear-gradient(90deg,#0ff,#f0f);
--webkit-background-clip:text;
-color:transparent;
-}
-
-.type{
-margin-top:10px;
-font-size:22px;
-color:#aaa;
-}
-
-.btn{
-padding:12px 26px;
-border:1px solid #0ff;
-border-radius:30px;
-margin-top:20px;
-background:transparent;
-color:#0ff;
-cursor:pointer;
-transition:.3s;
-}
-.btn:hover{background:#0ff;color:black}
-
-.section{padding:80px 40px}
-.section h2{
-font-family:Orbitron;
-margin-bottom:40px;
-text-align:center;
-color:#0ff;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:30px;
-}
-
-.card{
-background:#ffffff10;
-padding:25px;
-border-radius:20px;
-backdrop-filter:blur(10px);
-transition:.4s;
-cursor:pointer;
-border:1px solid #ffffff22;
-position:relative;
-overflow:hidden;
-}
-.card::after{
-content:"";
-position:absolute;
-inset:0;
-background:linear-gradient(120deg,transparent,#0ff2,transparent);
-opacity:0;
-transition:.4s;
-}
-.card:hover::after{opacity:1}
-.card:hover{
-transform:translateY(-10px) scale(1.03);
-box-shadow:0 0 30px #0ff5;
-}
-
-.card h3{color:#0ff;margin-bottom:10px}
-
-/* modal */
-.modal{
-position:fixed;
-inset:0;
-background:#000c;
-display:none;
-align-items:center;
-justify-content:center;
-}
-.modal-box{
-background:#0b1224;
-padding:40px;
-border-radius:20px;
-max-width:650px;
-max-height:80vh;
-overflow:auto;
-animation:pop .3s ease;
-border:1px solid #0ff3;
-}
-@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-
-.close{
-float:right;
-cursor:pointer;
-font-size:22px;
-color:#f55;
-}
-
-.timeline{
-border-left:2px solid #0ff;
-padding-left:20px;
-}
-.timeline div{margin-bottom:25px}
-
-a.inline-link{color:#0ff}
-
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
-<h3>KS</h3>
-<nav>
-<a href="#projects">Projects</a>
-<a href="#experience">Experience</a>
-<a href="#contact">Contact</a>
-</nav>
+<header class="navbar">
+  <a href="#home" class="logo">KS<span>_</span></a>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  <nav id="nav">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact" class="contact-btn">Contact</a>
+  </nav>
 </header>
 
-<!-- FLOATING SOCIAL ICONS -->
-<div class="social-float">
-<a href="https://github.com/karthik24777" target="_blank"><i class="fab fa-github"></i></a>
-<a href="https://www.linkedin.com/in/karthik-s-b030b2292" target="_blank"><i class="fab fa-linkedin"></i></a>
-</div>
+<main>
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <img src="profile.jpeg" alt="Karthik Senthilkumar" class="hero-photo">
+    <p class="hero-hello">Hi, I'm</p>
+    <h1>Karthik Senthilkumar</h1>
+    <p class="hero-role"><span id="typing"></span><span class="cursor" aria-hidden="true">|</span></p>
+    <p class="hero-sub">B.Tech Artificial Intelligence &amp; Data Science student building scalable web backends and AI-powered applications.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-solid">View Projects</a>
+      <a href="#contact" class="btn">Get in Touch</a>
+    </div>
+    <div class="hero-socials">
+      <a href="https://github.com/karthik24777" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/karthik-s-b030b2292/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://leetcode.com/u/Karthik247/" target="_blank" rel="noopener" aria-label="LeetCode"><i class="fas fa-code"></i></a>
+      <a href="mailto:karthiksnthlkmr@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+  </section>
 
-<section class="hero">
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="section-title"><h2>About</h2></div>
+    <div class="about-grid reveal">
+      <p>I'm a B.Tech Artificial Intelligence and Data Science student with hands-on experience in full-stack and backend development, REST APIs, databases and AI/ML applications. I have a strong foundation in Data Structures, OOP, DBMS and problem-solving, and I learn best by building real-world projects.</p>
+      <p>I'm looking for a software development role where I can contribute to scalable applications while continuing to sharpen my technical skills.</p>
+      <ul class="facts">
+        <li><i class="fas fa-graduation-cap"></i> Kumaraguru College of Technology</li>
+        <li><i class="fas fa-briefcase"></i> Junior Web Developer Intern at BINI</li>
+        <li><i class="fas fa-language"></i> Tamil, English, French (beginner)</li>
+      </ul>
+    </div>
+  </section>
 
-<!-- PROFILE PHOTO ADDED ONLY -->
-<img src="profile.jpeg" alt="Karthik S" class="hero-photo">
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="section-title"><h2>Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3><i class="fas fa-terminal"></i> Languages</h3>
+        <div class="chips"><span>Python</span><span>C++</span><span>C#</span><span>JavaScript</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><i class="fas fa-brain"></i> Core Concepts</h3>
+        <div class="chips"><span>Data Structures &amp; Algorithms</span><span>OOP</span><span>DBMS</span><span>Operating Systems</span><span>Computer Networks</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><i class="fas fa-globe"></i> Web &amp; Backend</h3>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>ASP.NET MVC</span><span>Flask</span><span>FastAPI</span><span>REST APIs</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><i class="fas fa-database"></i> Databases</h3>
+        <div class="chips"><span>MySQL</span><span>PostgreSQL</span><span>MongoDB Atlas</span><span>Alembic</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><i class="fas fa-robot"></i> AI &amp; ML</h3>
+        <div class="chips"><span>Scikit-Learn</span><span>Feature Engineering</span><span>Model Evaluation</span><span>EDA</span><span>Groq API</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><i class="fas fa-chart-line"></i> Data Analytics</h3>
+        <div class="chips"><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Tableau</span><span>Power BI</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><i class="fas fa-cloud"></i> Technologies</h3>
+        <div class="chips"><span>Git</span><span>GitHub</span><span>AWS Fundamentals</span><span>Firebase</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><i class="fas fa-toolbox"></i> Tools</h3>
+        <div class="chips"><span>Visual Studio</span><span>MySQL Workbench</span><span>Postman</span><span>Google Colab</span></div>
+      </div>
+    </div>
+  </section>
 
-<h1>KARTHIK S</h1>
-<div class="type" id="type"></div>
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="section-title"><h2>Projects</h2></div>
+    <div class="projects-grid">
 
-<div style="margin-top:25px; display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
-<a href="https://github.com/karthik24777" target="_blank" class="btn"><i class="fab fa-github"></i> GitHub</a>
-<a href="https://www.linkedin.com/in/karthik-s-b030b2292" target="_blank" class="btn"><i class="fab fa-linkedin"></i> LinkedIn</a>
-</div>
+      <article class="project-card reveal">
+        <div class="project-head">
+          <i class="fas fa-heart-pulse"></i>
+          <h3>AI-Powered Healthcare Management System</h3>
+        </div>
+        <p class="project-lead">A healthcare platform for appointment scheduling and patient record management, with disease prediction and a healthcare chatbot.</p>
+        <ul>
+          <li>Built the Flask backend and stored application data in MongoDB Atlas.</li>
+          <li>Added AI-driven analysis of medical reports from images and PDFs to assist healthcare decision-making.</li>
+          <li>Integrated the Groq API to power a conversational healthcare assistant.</li>
+          <li>Used machine learning for the disease prediction module.</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>Flask</span><span>MongoDB Atlas</span><span>Groq API</span><span>HTML</span><span>CSS</span></div>
+      </article>
 
-<button class="btn" onclick="scrollToProjects()">Explore My Work</button>
-</section>
+      <article class="project-card reveal">
+        <div class="project-head">
+          <i class="fas fa-seedling"></i>
+          <h3>Crop Market &amp; Soil Analysis Dashboard</h3>
+        </div>
+        <p class="project-lead">A data analytics dashboard that explores crop prices, soil conditions and market trends to support data-driven decisions.</p>
+        <ul>
+          <li>Cleaned and preprocessed the data and carried out exploratory data analysis.</li>
+          <li>Used Python and Pandas for data manipulation before building the visuals.</li>
+          <li>Visualised trends and correlations in interactive Tableau and Power BI dashboards.</li>
+          <li>Presented agricultural and market insights in an easy-to-understand format.</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>Pandas</span><span>Tableau</span><span>Power BI</span></div>
+      </article>
 
-<!-- PROJECTS -->
-<section id="projects" class="section">
-<h2>AI & DATA PROJECTS</h2>
-<div class="grid">
+    </div>
+    <p class="more-link reveal"><a href="https://github.com/karthik24777" target="_blank" rel="noopener">See more on GitHub <i class="fas fa-arrow-right"></i></a></p>
+  </section>
 
-<div class="card" onclick="openModal('sign')">
-<h3>AI Sign Language Translator</h3>
-<p>Computer vision gesture recognition</p>
-<p><b>Deep View →</b></p>
-</div>
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section">
+    <div class="section-title"><h2>Internships</h2></div>
+    <div class="timeline">
 
-<div class="card" onclick="openModal('talk')">
-<h3>Tech Talk Tracker App</h3>
-<p>Session & PPT management system</p>
-<p><b>Deep View →</b></p>
-</div>
+      <div class="timeline-item reveal">
+        <span class="dot"></span>
+        <div class="timeline-meta">August 2026 · Ongoing</div>
+        <h3>Junior Web Developer Intern</h3>
+        <p class="company">BINI (Startup)</p>
+        <ul>
+          <li>Develop and maintain responsive web applications and application workflows.</li>
+          <li>Implement frontend features and UI enhancements with HTML, CSS and JavaScript.</li>
+          <li>Work with ASP.NET MVC and C# for backend integration and application functionality.</li>
+          <li>Debug, test and enhance features to improve application quality, and help resolve functional issues during development.</li>
+          <li>Collaborate with teammates to build and maintain web-based solutions.</li>
+        </ul>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>ASP.NET MVC</span><span>C#</span></div>
+      </div>
 
-<div class="card" onclick="openModal('crop')">
-<h3>Crop Management & Market Analysis</h3>
-<p>AI + soil + market prediction</p>
-<p><b>Deep View →</b></p>
-</div>
+      <div class="timeline-item reveal">
+        <span class="dot"></span>
+        <div class="timeline-meta">Project: Synchronisation Protocol and Optimization</div>
+        <h3>Backend &amp; AI/ML Intern</h3>
+        <p class="company">FORGE Innovation &amp; Ventures</p>
+        <ul>
+          <li>Developed backend workflows and monitoring systems with FastAPI, PostgreSQL and Alembic.</li>
+          <li>Contributed to AI-driven livestock management, including heat detection, AI/ET scheduling, dashboards and data analysis.</li>
+          <li>Worked on database management, backend integration and prototype development.</li>
+          <li>Helped design and optimise data workflows for system monitoring and livestock-related operations.</li>
+        </ul>
+        <div class="chips"><span>FastAPI</span><span>PostgreSQL</span><span>Alembic</span><span>AI/ML</span></div>
+      </div>
 
-</div>
-</section>
+    </div>
+  </section>
 
-<!-- EXPERIENCE -->
-<section id="experience" class="section">
-<h2>Experience</h2>
-<div class="timeline">
-<div><b>AIML Student Developer</b><br>Built ML & computer vision systems</div>
-<div><b>AI Project Builder</b><br>Datasets, models, dashboards</div>
-</div>
-</section>
+  <!-- EDUCATION & CERTIFICATIONS -->
+  <section id="education" class="section">
+    <div class="section-title"><h2>Education &amp; Certifications</h2></div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+        <div class="edu-item">
+          <b>B.Tech, Artificial Intelligence &amp; Data Science</b>
+          <span>Kumaraguru College of Technology</span>
+          <em>CGPA 7.4 (up to 6th semester)</em>
+        </div>
+        <div class="edu-item">
+          <b>Higher Secondary</b>
+          <span>Aditya's Vivekananda Matriculation Higher Secondary School, Villupuram</span>
+          <em>Score: 92.5%</em>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <h3><i class="fas fa-certificate"></i> Certifications</h3>
+        <ul class="cert-list">
+          <li>Data Visualization Fundamentals <em>Coursera</em></li>
+          <li>Artificial Intelligence Foundations: Machine Learning <em>LinkedIn Learning</em></li>
+          <li>Data Science Fundamentals: Data Mining in Python <em>LinkedIn Learning</em></li>
+          <li>The Sustainable Development Goals <em>Coursera</em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-<!-- CONTACT -->
-<section id="contact" class="section">
-<h2>Contact</h2>
-<p>Email: karthik@example.com</p>
-<p>
-<a class="inline-link" href="https://github.com/karthik24777" target="_blank">
-<i class="fab fa-github"></i> github.com/karthik24777
-</a>
-</p>
-<p>
-<a class="inline-link" href="https://www.linkedin.com/in/karthik-s-b030b2292" target="_blank">
-<i class="fab fa-linkedin"></i> linkedin.com/in/karthik-s-b030b2292
-</a>
-</p>
-</section>
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="section-title"><h2>Contact</h2></div>
+    <div class="contact-content reveal">
+      <p>I'm open to software development roles and internships. Feel free to reach out.</p>
+      <a class="btn btn-solid" href="mailto:karthiksnthlkmr@gmail.com"><i class="fas fa-envelope"></i> karthiksnthlkmr@gmail.com</a>
+      <div class="contact-links">
+        <a href="https://github.com/karthik24777" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/karthik-s-b030b2292/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a href="https://leetcode.com/u/Karthik247/" target="_blank" rel="noopener"><i class="fas fa-code"></i> LeetCode</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-<!-- MODAL -->
-<div class="modal" id="modal">
-<div class="modal-box">
-<span class="close" onclick="closeModal()">✖</span>
-<div id="modalContent"></div>
-</div>
-</div>
+<footer>
+  <p>&copy; <span id="year"></span> Karthik Senthilkumar</p>
+</footer>
 
-<script>
-function scrollToProjects(){
-document.getElementById('projects').scrollIntoView({behavior:'smooth'});
-}
-
-const roles=["Full Stack Developer","ML Engineer","AI Project Builder"];
-let ri=0,ci=0;
-function type(){
-let el=document.getElementById('type');
-if(ci<roles[ri].length){
-el.innerHTML+=roles[ri][ci++];
-setTimeout(type,60);
-}else{
-setTimeout(()=>{el.innerHTML="";ci=0;ri=(ri+1)%roles.length;type()},1200);
-}}
-type();
-
-const data={
-sign:`<h2>AI Sign Language Translator</h2>
-<p>This system converts real-time hand gestures into readable text using deep learning.</p>
-<ul>
-<li>Custom gesture dataset</li>
-<li>Image preprocessing pipeline</li>
-<li>Model training + evaluation</li>
-<li>Live webcam prediction</li>
-<li>Accuracy tuning</li>
-</ul>
-<p><b>Stack:</b> Python, OpenCV, TensorFlow</p>
-<p><a class="inline-link" target="_blank" href="https://github.com/karthik24777">View GitHub Code →</a></p>`,
-
-talk:`<h2>Tech Talk Tracker</h2>
-<p>Centralized platform to manage tech sessions and PPT resources.</p>
-<ul>
-<li>User login system</li>
-<li>PPT storage</li>
-<li>Search past sessions</li>
-<li>Notification logic</li>
-<li>MIT App Inventor build</li>
-</ul>`,
-
-crop:`<h2>Crop Management & Market Analysis</h2>
-<p>AI-powered agriculture analytics system combining soil, crop, and market datasets.</p>
-<ul>
-<li>Multiple Indian crop datasets</li>
-<li>Soil vs yield relationship analysis</li>
-<li>Market price trend prediction</li>
-<li>6+ data visualizations</li>
-<li>ML model for crop recommendation</li>
-<li>Dashboard with user input interface</li>
-<li>Python data pipeline</li>
-</ul>
-<p><b>Stack:</b> Python, Pandas, ML Models</p>`
-};
-
-function openModal(k){
-document.getElementById('modalContent').innerHTML=data[k];
-document.getElementById('modal').style.display='flex';
-}
-function closeModal(){document.getElementById('modal').style.display='none'}
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
